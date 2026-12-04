@@ -6,11 +6,12 @@ from components.navbar import navbar            # noqa: E402
 from components.style import inject_css          # noqa: E402
 from services import auth_service                # noqa: E402
 from views import (add_listing, auth, detail, explore, home, my_borrowings,  # noqa: E402
-                   my_listings, profile, requests_page)
+                   my_listings, profile, requests_page, wishlist)
 
 ROUTES = {"Home": home.render, "Explore": explore.render, "Detail": detail.render,
           "Add Listing": add_listing.render, "My Listings": my_listings.render,
-          "Requests": requests_page.render, "My Borrowings": my_borrowings.render, "Profile": profile.render}
+          "Requests": requests_page.render, "My Borrowings": my_borrowings.render,
+          "Profile": profile.render, "Wishlist": wishlist.render}
 
 inject_css()
 if "SUPABASE_URL" not in st.secrets or "SUPABASE_ANON_KEY" not in st.secrets:

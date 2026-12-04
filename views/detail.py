@@ -4,6 +4,7 @@ from components.item_card import grid
 from components.navbar import go
 from config import CONDITIONS, REQUEST_LABEL
 from services import auth_service, item_service, request_service
+from services import wishlist_service as ws
 from utils.helpers import price_label, safe_call, type_label
 from utils.validators import validate_dates
 
@@ -30,6 +31,12 @@ def render():
         st.write(item["description"])
         st.caption(f"Pemilik: {(item.get('profiles') or {}).get('full_name','-')}"
                    + (f" · Kontak: {item['contact']}" if item.get("contact") else " · Pemilik tidak mencantumkan kontak"))
+        if item["owner_id"] != uid:
+            liked = ws.is_wishlisted(uid, item["id"])
+            label = "💔 Hapus dari Wishlist" if liked else "❤️ Tambah ke Wishlist"
+            if st.button(label):
+                (ws.remove if liked else ws.add)(uid, item["id"])
+                st.rerun()
 
     if item["owner_id"] == uid:
         st.info("Ini listing Anda. Kelola di menu Listing Saya.")
