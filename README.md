@@ -5,6 +5,45 @@ Stack: Python · Streamlit · Supabase (Postgres, Auth, Storage, RLS) · GitHub 
 ## Struktur
 `app.py` (router + auth gate) · `views/` (halaman) · `components/` · `services/` (akses DB) · `database/` · `utils/` · `tests/` · `schema.sql` · `rls.sql` · `seed.sql`.
 Halaman ada di `views/` (bukan `pages/`) supaya Streamlit tidak membuat navigasi otomatis yang melewati login.
+## Tech Stack
+•⁠  ⁠Python 3.12+
+•⁠  ⁠Streamlit (frontend & application logic)
+•⁠  ⁠Supabase (PostgreSQL, Auth, Storage, RLS)
+•⁠  ⁠GitHub (version control)
+•⁠  ⁠Streamlit Community Cloud (deployment)
+## Project Structure
+CampusCycle/
+├── app.py # entry point, routing antar halaman
+├── config.py # konstanta aplikasi
+├── views/ # satu file per halaman
+├── components/ # navbar, kartu barang, filter, styling
+├── services/ # fungsi akses Supabase (auth, item, request, borrowing)
+├── database/ # koneksi client Supabase
+├── utils/ # validasi input, helper tampilan
+├── tests/ # unit test
+├── schema.sql, rls.sql, seed.sql # struktur & keamanan database
+## Instalasi
+
+*Windows (PowerShell):*
+⁠ powershell
+python -m venv venv
+venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+ ⁠
+
+*macOS (Terminal):*
+⁠ bash
+python3 -m venv venv
+source venv/bin/activate
+pip3 install -r requirements.txt
+ ⁠
+
+## Contributors
+| Nama | Kontribusi |
+|---|---|
+| Ahmad Ibrahim | Setup project, database & deployment |
+| Edbert Jayawangsa | Pull request template, code review|
+| Indira Ghandi | Dokumentasi & setup guide |
 
 ## 1. Konfigurasi Supabase
 1. Buat project di supabase.com.
