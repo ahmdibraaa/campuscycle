@@ -3,7 +3,7 @@ from config import BUCKET, TYPE_FILTER
 from database.supabase_client import sb
 from utils.validators import validate_image
 
-SEL = "*, categories(name,icon), profiles(full_name)"
+SEL = "*, categories(name,icon), profiles!items_owner_id_fkey(full_name)"
 
 
 def categories() -> list:
