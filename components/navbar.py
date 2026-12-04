@@ -1,7 +1,7 @@
 import streamlit as st
 from services import auth_service
 
-NAV = [("🏠 Home", "Home"), ("🔎 Explore", "Explore"), ("➕ Tambah Listing", "Add Listing"),
+NAV = [("🏠 Home", "Home"), ("🔎 Explore", "Explore"), ("❤️ Wishlist", "Wishlist"),("➕ Tambah Listing", "Add Listing"),
        ("📦 Listing Saya", "My Listings"), ("📨 Request", "Requests"),
        ("🔁 Peminjaman", "My Borrowings"), ("👤 Profil", "Profile")]
 
