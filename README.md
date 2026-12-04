@@ -41,9 +41,9 @@ pip3 install -r requirements.txt
 ## Contributors
 | Nama | Kontribusi |
 |---|---|
-| Ahmad Ibrahim | Setup project, database & deployment |
-| Edbert Jayawangsa | Pull request template, code review|
-| Indira Ghandi | Dokumentasi & setup guide |
+| Ahmad Ibrahim | Setup project, database & Supabase, fitur Wishlist, deployment |
+| Edbert Jayawangsa | PR template, fitur Rating & Review, perbaikan bug query database |
+| Indira Ghandi | README & setup guide, fitur Reminder jatuh tempo |
 
 ## 1. Konfigurasi Supabase
 1. Buat project di supabase.com.
