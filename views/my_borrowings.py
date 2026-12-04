@@ -3,7 +3,7 @@ import streamlit as st
 from config import STATUS_ICON
 from services import auth_service, borrowing_service as bs
 from utils.helpers import safe_call
-
+from services import reminder_service as rem
 
 def _row(b, who_label, who, owner_view):
     status = bs.effective_status(b)
@@ -22,7 +22,14 @@ def _row(b, who_label, who, owner_view):
 def render():
     uid = auth_service.current_user().id
     st.title("🔁 Peminjaman & Sewa")
-    safe_call(bs.refresh)  # tandai OVERDUE di database
+    safe_call(bs.refresh)  
+    upcoming = rem.upcoming_due(uid)
+    if upcoming:
+     for b in upcoming:
+        days = b["days_left"]
+        msg = "jatuh tempo hari ini!" if days == 0 else f"jatuh tempo {days} hari lagi"
+        st.warning(f"⏰ Pengingat: **{b['items']['title']}** {msg} ({b['due_date']})")
+
     t1, t2 = st.tabs(["Barang yang saya pinjam/sewa", "Barang yang saya pinjamkan/sewakan"])
     with t1:
         rows = bs.as_borrower(uid)
