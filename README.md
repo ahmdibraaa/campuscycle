@@ -32,7 +32,7 @@ pip3 install -r requirements.txt
 3. Authentication → Providers → Email. Untuk demo, matikan "Confirm email" agar daftar langsung masuk (untuk demo).
 4. Settings → API: salin **Project URL** dan **anon/publishable key**. Jangan pakai `service_role` key.
 
-## 2. Jalan lokal
+## 2. Menjalankan Secara Lokal
 ```bash
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
