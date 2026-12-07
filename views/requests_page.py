@@ -7,7 +7,7 @@ from utils.helpers import safe_call
 def _info(r, who_label, who):
     dates = f" · {r['start_date']} → {r['due_date']}" if r.get("start_date") else ""
     st.markdown(f"**{r['items']['title']}** — {REQUEST_LABEL[r['request_type']]}{dates}  \n"
-                f"{who_label}: {who or '-'} · {STATUS_ICON[r['status']]} **{r['status']}**")
+                f"{who_label}: {who or '-'} · **{r['status']}**")
     if r.get("message"):
         st.caption(f"{r['message']}")
 

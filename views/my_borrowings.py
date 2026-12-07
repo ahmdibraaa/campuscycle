@@ -11,7 +11,7 @@ def _row(b, who_label, who, owner_view):
     note = "" if status == "RETURNED" else (f" · terlambat {-days} hari" if days < 0 else f" · sisa {days} hari")
     with st.container(border=True):
         st.markdown(f"**{b['items']['title']}** · {who_label}: {who or '-'}  \n"
-                    f"{b['start_date']} → **{b['due_date']}**{note}  \n{STATUS_ICON[status]} **{status}**")
+                    f"{b['start_date']} → **{b['due_date']}**{note}  \n**{status}**")
         if owner_view and status != "RETURNED":
             if st.button("Konfirmasi dikembalikan", key=f"ret{b['id']}", type="primary"):
                 ok, _ = safe_call(bs.mark_returned, b["id"], ok="Pengembalian dikonfirmasi.")
