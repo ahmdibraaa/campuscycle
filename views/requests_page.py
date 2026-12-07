@@ -7,9 +7,9 @@ from utils.helpers import safe_call
 def _info(r, who_label, who):
     dates = f" · {r['start_date']} → {r['due_date']}" if r.get("start_date") else ""
     st.markdown(f"**{r['items']['title']}** — {REQUEST_LABEL[r['request_type']]}{dates}  \n"
-                f"{who_label}: {who or '-'} · {STATUS_ICON[r['status']]} **{r['status']}**")
+                f"{who_label}: {who or '-'} · **{r['status']}**")
     if r.get("message"):
-        st.caption(f"💬 {r['message']}")
+        st.caption(f"{r['message']}")
 
 
 def _act(fn, rid, *args, ok):
@@ -20,7 +20,7 @@ def _act(fn, rid, *args, ok):
 
 def render():
     uid = auth_service.current_user().id
-    st.title("📨 Request")
+    st.title("Request")
     t_in, t_out = st.tabs(["Masuk (barang saya)", "Terkirim (pengajuan saya)"])
     with t_in:
         rows = request_service.incoming(uid)
@@ -31,9 +31,9 @@ def render():
                 _info(r, "Pengaju", (r.get("requester") or {}).get("full_name"))
                 if r["status"] == "PENDING":
                     a, b = st.columns(2)
-                    if a.button("✅ Terima", key=f"a{r['id']}", type="primary", use_container_width=True):
+                    if a.button(":material/check: Terima", key=f"a{r['id']}", type="primary", use_container_width=True):
                         _act(request_service.respond, r["id"], True, ok="Request diterima.")
-                    if b.button("❌ Tolak", key=f"r{r['id']}", use_container_width=True):
+                    if b.button(":material/close: Tolak", key=f"r{r['id']}", use_container_width=True):
                         _act(request_service.respond, r["id"], False, ok="Request ditolak.")
     with t_out:
         rows = request_service.outgoing(uid)

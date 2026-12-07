@@ -11,7 +11,7 @@ def _edit(item):
 
 def render():
     uid = auth_service.current_user().id
-    st.title("📦 Listing Saya")
+    st.title("Listing Saya")
     items = item_service.my_items(uid)
     if not items:
         st.info("Anda belum punya listing.")

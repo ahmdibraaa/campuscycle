@@ -11,7 +11,7 @@ def _row(b, who_label, who, owner_view):
     note = "" if status == "RETURNED" else (f" · terlambat {-days} hari" if days < 0 else f" · sisa {days} hari")
     with st.container(border=True):
         st.markdown(f"**{b['items']['title']}** · {who_label}: {who or '-'}  \n"
-                    f"{b['start_date']} → **{b['due_date']}**{note}  \n{STATUS_ICON[status]} **{status}**")
+                    f"{b['start_date']} → **{b['due_date']}**{note}  \n**{status}**")
         if owner_view and status != "RETURNED":
             if st.button("Konfirmasi dikembalikan", key=f"ret{b['id']}", type="primary"):
                 ok, _ = safe_call(bs.mark_returned, b["id"], ok="Pengembalian dikonfirmasi.")
@@ -21,14 +21,14 @@ def _row(b, who_label, who, owner_view):
 
 def render():
     uid = auth_service.current_user().id
-    st.title("🔁 Peminjaman & Sewa")
+    st.title("Peminjaman & Sewa")
     safe_call(bs.refresh)  
     upcoming = rem.upcoming_due(uid)
     if upcoming:
      for b in upcoming:
         days = b["days_left"]
         msg = "jatuh tempo hari ini!" if days == 0 else f"jatuh tempo {days} hari lagi"
-        st.warning(f"⏰ Pengingat: **{b['items']['title']}** {msg} ({b['due_date']})")
+        st.warning(f"Pengingat: **{b['items']['title']}** {msg} ({b['due_date']})")
 
     t1, t2 = st.tabs(["Barang yang saya pinjam/sewa", "Barang yang saya pinjamkan/sewakan"])
     with t1:

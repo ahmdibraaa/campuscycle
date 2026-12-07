@@ -9,5 +9,5 @@ REQUEST_LABEL = {"BUY": "Beli", "RENT": "Sewa", "BORROW": "Pinjam"}
 # Filter Explore -> listing_type di DB
 TYPE_FILTER = {"Semua": None, "Beli": ["SALE", "BOTH"], "Sewa": ["RENT", "BOTH"], "Pinjam": ["LEND"]}
 SORTS = ["Terbaru", "Harga terendah"]
-STATUS_ICON = {"PENDING": "🟡", "ACCEPTED": "🟢", "REJECTED": "🔴", "CANCELLED": "⚪", "COMPLETED": "✅",
+STATUS_ICON = {"PENDING": "🟡   ", "ACCEPTED": "🟢", "REJECTED": "🔴", "CANCELLED": "⚪", "COMPLETED": "✅",
                "ONGOING": "🔵", "OVERDUE": "🔴", "RETURNED": "✅"}

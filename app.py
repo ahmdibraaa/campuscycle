@@ -1,6 +1,6 @@
 import streamlit as st
 
-st.set_page_config(page_title="CampusCycle", page_icon="♻️", layout="wide")
+st.set_page_config(page_title="CampusCycle", page_icon="", layout="wide")
 
 from components.navbar import navbar            # noqa: E402
 from components.style import inject_css          # noqa: E402
