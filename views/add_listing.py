@@ -9,9 +9,9 @@ from utils.validators import validate_image, validate_listing
 def render():
     uid = auth_service.current_user().id
     edit = st.session_state.get("edit_item")  # dict jika mode edit
-    st.title("✏️ Edit Listing" if edit else "➕ Tambah Listing")
+    st.title("Edit Listing" if edit else "Tambah Listing")
     cats = item_service.categories()
-    cmap = {c["id"]: f"{c['icon']} {c['name']}" for c in cats}
+    cmap = {c["id"]: f"{c['name']}" for c in cats}
     e = edit or {}
     with st.form("listing"):
         title = st.text_input("Nama barang *", e.get("title", ""))

@@ -5,7 +5,7 @@ from services import item_service
 
 
 def render():
-    st.title("🔎 Explore")
+    st.title("Explore")
     search, cid, typ, sort = filter_bar(item_service.categories())
     items = item_service.list_items(search, cid, typ, sort)
     st.caption(f"{len(items)} barang tersedia")

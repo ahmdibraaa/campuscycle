@@ -5,7 +5,7 @@ from utils.helpers import safe_call
 
 def render():
     uid = auth_service.current_user().id
-    st.title("⭐ Rating & Review")
+    st.title("Rating & Review")
 
     st.subheader("Beri review untuk transaksi selesai")
     pending = rs.completed_without_review(uid)
@@ -27,12 +27,12 @@ def render():
     st.subheader("Review untuk Anda")
     avg = rs.average_rating(uid)
     if avg:
-        st.markdown(f"### ⭐ {avg} / 5")
+        st.markdown(f"### :material/star: {avg} / 5")
     reviews = rs.for_user(uid)
     if not reviews:
         st.info("Belum ada review untuk Anda.")
     for rv in reviews:
         with st.container(border=True):
-            st.markdown(f"{'⭐' * rv['rating']} — {(rv.get('reviewer') or {}).get('full_name','-')}")
+            st.markdown(f"{'★' * rv['rating']} — {(rv.get('reviewer') or {}).get('full_name','-')}")
             if rv.get("comment"):
                 st.caption(rv["comment"])

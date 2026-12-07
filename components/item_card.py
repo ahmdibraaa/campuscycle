@@ -13,7 +13,7 @@ def item_card(item: dict, key: str):
             st.markdown('<div class="ph">📦</div>', unsafe_allow_html=True)
         st.markdown(f"**{item['title']}**")
         cat = item.get("categories") or {}
-        st.markdown(f"<span class='badge'>{type_label(item)}</span> &nbsp;{cat.get('icon','')} {cat.get('name','')}",
+        st.markdown(f"<span class='badge'>{type_label(item)}</span> &nbsp;{cat.get('name','')}",
                     unsafe_allow_html=True)
         st.markdown(price_label(item))
         st.button("Lihat detail", key=key, on_click=open_item, args=(item["id"],), use_container_width=True)

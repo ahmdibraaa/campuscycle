@@ -21,14 +21,14 @@ def _row(b, who_label, who, owner_view):
 
 def render():
     uid = auth_service.current_user().id
-    st.title("🔁 Peminjaman & Sewa")
+    st.title("Peminjaman & Sewa")
     safe_call(bs.refresh)  
     upcoming = rem.upcoming_due(uid)
     if upcoming:
      for b in upcoming:
         days = b["days_left"]
         msg = "jatuh tempo hari ini!" if days == 0 else f"jatuh tempo {days} hari lagi"
-        st.warning(f"⏰ Pengingat: **{b['items']['title']}** {msg} ({b['due_date']})")
+        st.warning(f"Pengingat: **{b['items']['title']}** {msg} ({b['due_date']})")
 
     t1, t2 = st.tabs(["Barang yang saya pinjam/sewa", "Barang yang saya pinjamkan/sewakan"])
     with t1:

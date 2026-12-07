@@ -5,7 +5,7 @@ from utils.helpers import safe_call
 
 def render():
     user = auth_service.current_user()
-    st.title("👤 Profil")
+    st.title("Profil")
     prof = auth_service.get_profile(user.id)
     st.caption(f"Email: {user.email}")
     with st.form("profile"):

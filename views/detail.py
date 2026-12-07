@@ -33,7 +33,7 @@ def render():
                    + (f" · Kontak: {item['contact']}" if item.get("contact") else " · Pemilik tidak mencantumkan kontak"))
         if item["owner_id"] != uid:
             liked = ws.is_wishlisted(uid, item["id"])
-            label = "💔 Hapus dari Wishlist" if liked else "❤️ Tambah ke Wishlist"
+            label = "Hapus dari Wishlist" if liked else "Tambah ke Wishlist"
             if st.button(label):
                 (ws.remove if liked else ws.add)(uid, item["id"])
                 st.rerun()

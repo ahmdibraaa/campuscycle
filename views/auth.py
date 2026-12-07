@@ -4,7 +4,7 @@ from utils.helpers import safe_call
 
 
 def render():
-    st.markdown('<div class="hero"><h1>♻️ CampusCycle</h1><p>Marketplace mahasiswa: beli, sewa, dan pinjam barang dengan pencatatan yang rapi.</p></div>',
+    st.markdown('<div class="hero"><h1>CampusCycle</h1><p>Marketplace mahasiswa: beli, sewa, dan pinjam barang dengan pencatatan yang rapi.</p></div>',
                 unsafe_allow_html=True)
     tab_in, tab_up = st.tabs(["Masuk", "Daftar"])
     with tab_in, st.form("login"):
