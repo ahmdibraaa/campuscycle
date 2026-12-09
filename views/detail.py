@@ -45,13 +45,17 @@ def render():
     else:
         st.subheader("Ajukan transaksi")
         opts = CHOICES[item["listing_type"]]
+        if len(opts) > 1:
+            rtype = st.radio("Jenis", opts, format_func=REQUEST_LABEL.get, horizontal=True, key=f"req_type_{item['id']}")
+        else:
+            rtype = opts[0]
+            st.write(f"Jenis: **{REQUEST_LABEL[rtype]}**")
         with st.form("req"):
-            rtype = st.radio("Jenis", opts, format_func=REQUEST_LABEL.get, horizontal=True) if len(opts) > 1 else opts[0]
-            if len(opts) == 1:
-                st.write(f"Jenis: **{REQUEST_LABEL[rtype]}**")
-            c1, c2 = st.columns(2)
-            start = c1.date_input("Tanggal mulai (sewa/pinjam)", date.today(), min_value=date.today())
-            due = c2.date_input("Jatuh tempo (sewa/pinjam)", date.today() + timedelta(days=7), min_value=date.today())
+            start = due = None
+            if rtype != "BUY":
+                c1, c2 = st.columns(2)
+                start = c1.date_input("Tanggal mulai (sewa/pinjam)", date.today(), min_value=date.today())
+                due = c2.date_input("Jatuh tempo (sewa/pinjam)", date.today() + timedelta(days=7), min_value=date.today())
             msg = st.text_area("Pesan untuk pemilik (opsional)", max_chars=300)
             if st.form_submit_button("Kirim request", type="primary"):
                 err = validate_dates(start, due) if rtype != "BUY" else None
