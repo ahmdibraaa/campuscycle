@@ -28,7 +28,7 @@ pip3 install -r requirements.txt
 
 ## 1. Konfigurasi Supabase
 1. Buat project baru di supabase.com.
-2. SQL Editor, jalankan berurutan: `schema.sql` → `rls.sql` → `seed.sql`.
+2. SQL Editor, jalankan berurutan: `schema.sql` → `database/migrations/001_add_wishlist.sql` → `database/migrations/002_add_reviews.sql` → `rls.sql` → `seed.sql`.
 3. Authentication → Providers → Email. Untuk demo, matikan "Confirm email" agar daftar langsung masuk (untuk demo).
 4. Settings → API: salin **Project URL** dan **anon/publishable key**. Jangan pakai `service_role` key.
 
