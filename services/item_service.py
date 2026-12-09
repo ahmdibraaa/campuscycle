@@ -13,6 +13,16 @@ def categories() -> list:
 def image_url(path):
     return sb().storage.from_(BUCKET).get_public_url(path) if path else None
 
+def _display_price(item: dict) -> float:
+    """Harga yang tampil di kartu, dipakai untuk pengurutan. Barang gratis dianggap 0."""
+    t = item["listing_type"]
+    if t == "LEND":
+        return 0
+    if t in ("SALE", "BOTH") and item.get("sale_price") is not None:
+        return item["sale_price"]
+    if t == "RENT" and item.get("rent_price") is not None:
+        return item["rent_price"]
+    return float("inf")
 
 def list_items(search="", category_id=None, ltype="Semua", sort="Terbaru", limit=None) -> list:
     q = sb().table("items").select(SEL).eq("status", "AVAILABLE")
@@ -23,12 +33,15 @@ def list_items(search="", category_id=None, ltype="Semua", sort="Terbaru", limit
         q = q.eq("category_id", category_id)
     if TYPE_FILTER.get(ltype):
         q = q.in_("listing_type", TYPE_FILTER[ltype])
-    if sort == "Harga terendah":
-        q = q.order("sale_price", desc=False, nullsfirst=False)
-    q = q.order("created_at", desc=True)
-    if limit:
+    q = q.order("created_at", desc=True)  # urutan dasar, juga dipakai sebagai tie-breaker
+    if limit and sort != "Harga terendah":
         q = q.limit(limit)
-    return q.execute().data
+    rows = q.execute().data
+    if sort == "Harga terendah":
+        rows = sorted(rows, key=_display_price)  # sorted() bersifat stabil, jadi urutan terbaru tetap dipertahankan saat harga sama
+        if limit:
+            rows = rows[:limit]
+    return rows
 
 
 def get_item(item_id: str) -> dict:
